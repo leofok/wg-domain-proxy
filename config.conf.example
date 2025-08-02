@@ -1,0 +1,47 @@
+#
+# WG Domain Proxy Configuration
+# Copy this file to config.conf and fill in your details.
+#
+
+# --- [Interface] Client Settings ---
+# (Required) Your client's WireGuard private key.
+CLIENT_PRIVATE_KEY=""
+
+# (Required) The internal VPN IP address for your client (e.g., "10.100.100.2/24").
+CLIENT_ADDRESS=""
+
+# (Optional) A public DNS server (e.g., "1.1.1.1") to prevent DNS leaks.
+# If left empty, the system's default DNS will be used for resolution, but it won't be routed through the tunnel.
+DNS_SERVER=""
+
+
+# --- [Peer] Server Settings ---
+# (Required) Your WireGuard server's public key.
+PEER_PUBLIC_KEY=""
+
+# (Required) Your server's public connection endpoint (e.g., "my.server.com:51820").
+PEER_ENDPOINT=""
+
+# (Optional) The server's internal VPN IP (e.g., "10.100.100.1/32"). Recommended for stability.
+PEER_INTERNAL_ADDRESS=""
+
+# (Optional) A list of any additional static IP addresses or CIDR ranges to route through the VPN.
+# Syntax: PEER_ALLOWED_IPS=("ip1/cidr" "ip2/cidr")
+PEER_ALLOWED_IPS=()
+
+# (Optional) Defaults to 25.
+PERSISTENT_KEEPALIVE="25"
+
+
+# --- Service Feature Settings ---
+# (Required) The list of domains for which traffic should be routed through the VPN.
+# Syntax: DOMAINS=("domain1.com" "domain2.com")
+DOMAINS=("generativelanguage.googleapis.com" "api.openai.com")
+
+# Choose how often to check for IP updates: 'auto' or 'fixed'.
+# 'auto': Uses the lowest DNS TTL of your domains.
+# 'fixed': Uses the fixed interval defined below.
+UPDATE_STRATEGY="auto"
+
+# Only used if update_strategy is 'fixed'. The frequency in seconds. Defaults to 300.
+UPDATE_INTERVAL="300"

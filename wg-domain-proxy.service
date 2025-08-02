@@ -1,0 +1,16 @@
+[Unit]
+Description=WG Domain Proxy Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/wg-domain-proxy/run.sh
+Restart=on-failure
+RestartSec=10
+# The script needs privileges to modify network interfaces and routes
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+
+[Install]
+WantedBy=multi-user.target

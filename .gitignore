@@ -1,0 +1,7 @@
+# Ignore local configuration files
+config.conf
+
+# Ignore temporary state files
+*.log
+/tmp/managed_ips.txt
+/tmp/wg-domain-proxy.conf

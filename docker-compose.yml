@@ -1,0 +1,39 @@
+# docker-compose.yml
+
+# Docker Compose file for WG Domain Proxy
+#
+# Usage:
+# 1. Create a 'config.conf' file in the same directory as this file.
+#    You can copy the contents from 'config.conf.example'.
+# 2. Fill in your details in 'config.conf'.
+# 3. Run 'docker-compose up -d' to start the service.
+
+version: '3.8'
+
+services:
+  wg-domain-proxy:
+    # Build the image from the Dockerfile in the current directory.
+    # Docker Compose will automatically find and use the Dockerfile.
+    build: .
+    
+    # Name of the container that will be created.
+    container_name: wg-domain-proxy
+    
+    # Use the host's network stack. This is CRITICAL for the script
+    # to be able to modify the host's routing table.
+    network_mode: "host"
+    
+    # Grant the necessary capability to manage network interfaces and routes.
+    # This is the equivalent of '--cap-add=NET_ADMIN' in a 'docker run' command.
+    cap_add:
+      - NET_ADMIN
+      
+    # Mount the local configuration file into the container.
+    # The source './config.conf' is a file in the same directory as this docker-compose.yml.
+    # The target '/config/config.conf' is where the run.sh script expects to find it.
+    volumes:
+      - ./config.conf:/config/config.conf:ro
+      
+    # Always restart the container unless it is explicitly stopped.
+    # This ensures the service comes back up after a reboot or crash.
+    restart: unless-stopped
